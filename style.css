@@ -1,0 +1,512 @@
+/* Importar fuentes de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Bangers&family=Open+Sans:wght@400;700&display=swap');
+
+:root {
+    --onepiece-red: #E74C3C; /* Rojo de Luffy */
+    --onepiece-yellow: #F1C40F; /* Amarillo del sombrero de paja */
+    --onepiece-blue-dark: #2C3E50; /* Azul marino oscuro */
+    --onepiece-blue-light: #3498DB; /* Azul del cielo */
+    --onepiece-shadow: rgba(0, 0, 0, 0.4);
+    --text-color-dark: #2C3E50;
+    --text-color-light: #fff;
+    --bounty-paper-bg: #FDFEAA; /* Color de papel de cartel de recompensa */
+    --bounty-text-red: #C0392B; /* Rojo intenso para texto de recompensa */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background: linear-gradient(to bottom, var(--onepiece-blue-light) 0%, var(--onepiece-blue-dark) 100%); /* Degradado de cielo a mar */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--text-color-light);
+    overflow-x: hidden;
+    background-attachment: fixed; /* Mantiene el fondo fijo */
+}
+
+/* Estilos para el encabezado principal */
+.main-header {
+    text-align: center;
+    padding: 60px 20px 40px; /* Más padding arriba */
+    background: url('https://i.imgur.com/your_onepiece_bg_image.jpg') no-repeat center center/cover; /* Fondo de One Piece */
+    background-color: var(--onepiece-blue-dark); /* Color de fallback */
+    color: var(--text-color-light);
+    box-shadow: 0 8px 20px var(--onepiece-shadow);
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 8px solid var(--onepiece-yellow); /* Borde amarillo como el sombrero de Luffy */
+}
+
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* Capa oscura para mejor legibilidad */
+    z-index: 1;
+}
+
+.main-header > * {
+    position: relative;
+    z-index: 2;
+}
+
+.main-header h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 5em; /* Tamaño de fuente grande y llamativo */
+    color: var(--onepiece-yellow); /* Amarillo vibrante */
+    margin-bottom: 15px;
+    text-shadow: 5px 5px 0px var(--onepiece-red), 8px 8px 0px var(--onepiece-blue-dark); /* Efecto de cómic */
+    letter-spacing: 5px;
+    line-height: 1;
+}
+
+.main-header p {
+    font-family: 'Creepster', cursive; /* Fuente más de "pirata" */
+    font-size: 1.8em;
+    color: var(--text-color-light);
+    max-width: 700px;
+    margin: 0 auto 30px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.bounty-poster {
+    background-color: var(--bounty-paper-bg);
+    border: 5px solid var(--bounty-text-red);
+    border-radius: 10px;
+    padding: 15px;
+    display: inline-block;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transform: rotate(3deg); /* Ligera rotación */
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%) rotate(5deg);
+    z-index: 3;
+}
+
+.bounty-poster p {
+    font-family: 'Bangers', cursive;
+    font-size: 2em;
+    color: var(--bounty-text-red);
+    margin: 0 0 10px;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+}
+
+.bounty-poster img {
+    width: 150px;
+    height: auto;
+    border: 3px solid var(--onepiece-blue-dark);
+    border-radius: 5px;
+}
+
+
+/* Animación para un fondo sutil y atractivo */
+@keyframes oceanWaves {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.imagenes-container {
+    /* flex-grow: 1; */ /* Removido para permitir que la sección de crew también crezca */
+    margin: 0 auto;
+    max-width: 1200px; /* Ancho máximo para más elementos */
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Espacio entre los personajes */
+    flex-wrap: wrap;
+    position: relative;
+    background: linear-gradient(135deg, var(--onepiece-blue-dark) 0%, var(--onepiece-blue-light) 100%);
+    background-size: 400% 400%;
+    animation: oceanWaves 20s ease infinite alternate;
+    border-radius: 30px;
+    padding: 50px;
+    box-shadow: 0 20px 50px var(--onepiece-shadow);
+    margin-bottom: 80px;
+    border: 5px solid var(--onepiece-yellow); /* Borde de marco */
+}
+
+.imagenes-container .imagen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1000px;
+    padding: 15px;
+    border-radius: 20px;
+    transition: transform 0.3s ease-in-out;
+    background-color: rgba(255, 255, 255, 0.1); /* Fondo semitransparente para cada personaje */
+    backdrop-filter: blur(5px); /* Efecto de cristal esmerilado */
+    border: 2px solid var(--onepiece-yellow);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.imagenes-container .imagen img {
+    width: 150px; /* Tamaño de imagen más grande */
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    animation: float 5s ease-in-out infinite;
+    border: 5px solid var(--onepiece-red); /* Borde rojo distintivo */
+    cursor: pointer;
+}
+
+.imagenes-container .imagen .nombre {
+    position: absolute;
+    background-color: var(--onepiece-red); /* Rojo de One Piece */
+    border-radius: 10px;
+    color: var(--text-color-light);
+    display: none;
+    min-width: 180px;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.7);
+    padding: 15px 20px;
+    text-align: center;
+    box-sizing: border-box;
+    z-index: 10;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: all 0.3s ease-out;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.3em;
+    text-transform: uppercase;
+}
+
+@keyframes bounceIn {
+    0% { transform: translateX(-50%) scale(0.6); opacity: 0; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    70% { transform: translateX(-50%) scale(0.95); }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+.imagenes-container .imagen:hover .nombre {
+    display: block;
+    opacity: 1;
+    animation: bounceIn 0.4s forwards;
+}
+
+.imagenes-container .imagen .nombre .text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.imagenes-container .imagen .nombre::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    border-top: 10px solid var(--onepiece-red);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    z-index: 11;
+}
+
+.imagenes-container .imagen:hover img {
+    transform: scale(1.2) rotate(5deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    animation: none;
+    border-color: var(--onepiece-yellow); /* Borde cambia al hacer hover */
+}
+
+.imagenes-container .imagen {
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+    animation: fadeInSlideUpScale 0.8s ease forwards;
+}
+
+/* Retrasos para que aparezcan escalonadamente */
+.imagenes-container .imagen:nth-child(1) { animation-delay: 0.1s; }
+.imagenes-container .imagen:nth-child(2) { animation-delay: 0.2s; }
+.imagenes-container .imagen:nth-child(3) { animation-delay: 0.3s; }
+.imagenes-container .imagen:nth-child(4) { animation-delay: 0.4s; }
+.imagenes-container .imagen:nth-child(5) { animation-delay: 0.5s; }
+.imagenes-container .imagen:nth-child(6) { animation-delay: 0.6s; }
+.imagenes-container .imagen:nth-child(7) { animation-delay: 0.7s; }
+.imagenes-container .imagen:nth-child(8) { animation-delay: 0.8s; }
+.imagenes-container .imagen:nth-child(9) { animation-delay: 0.9s; }
+.imagenes-container .imagen:nth-child(10) { animation-delay: 1.0s; } /* Añadido si se tienen más personajes */
+
+
+@keyframes fadeInSlideUpScale {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* --- Nuevos estilos para la sección de selección de tripulación --- */
+.crew-selection-section {
+    flex-grow: 1; /* Permite que esta sección ocupe el espacio restante */
+    margin: 40px auto 80px auto;
+    max-width: 800px;
+    padding: 40px;
+    background: linear-gradient(135deg, var(--onepiece-red) 0%, var(--onepiece-yellow) 100%);
+    border-radius: 25px;
+    box-shadow: 0 15px 40px var(--onepiece-shadow);
+    border: 4px solid var(--onepiece-blue-dark);
+    text-align: center;
+    color: var(--text-color-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.crew-selection-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.2); /* Fondo sutil para la sección */
+    z-index: 0;
+    border-radius: 25px;
+}
+
+.crew-selection-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.crew-selection-section h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 3em;
+    color: var(--onepiece-blue-dark);
+    margin-bottom: 25px;
+    text-shadow: 3px 3px 0px var(--text-color-light);
+    letter-spacing: 2px;
+}
+
+.empty-list-message {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.1em;
+    color: var(--text-color-dark);
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+#selected-pirates-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.selected-pirate-item {
+    background-color: var(--onepiece-blue-dark);
+    color: var(--text-color-light);
+    font-family: 'Creepster', cursive;
+    font-size: 1.5em;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--onepiece-yellow);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.selected-pirate-item:hover {
+    background-color: var(--onepiece-red);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    border-color: var(--text-color-light);
+}
+
+
+/* Estilos para el pie de página */
+.main-footer {
+    text-align: center;
+    padding: 30px;
+    background-color: var(--onepiece-blue-dark);
+    color: var(--text-color-light);
+    margin-top: auto;
+    box-shadow: 0 -8px 20px var(--onepiece-shadow);
+    border-top: 5px solid var(--onepiece-red); /* Borde rojo */
+}
+
+.main-footer p {
+    margin: 0;
+    font-size: 1.1em;
+    font-family: 'Open Sans', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* Media Queries para responsividad */
+@media (max-width: 1024px) {
+    .main-header h1 {
+        font-size: 4em;
+    }
+    .main-header p {
+        font-size: 1.5em;
+    }
+    .imagenes-container {
+        padding: 40px;
+        gap: 30px;
+    }
+    .imagenes-container .imagen img {
+        width: 130px;
+        height: 130px;
+    }
+    .imagenes-container .imagen .nombre {
+        min-width: 160px;
+        font-size: 1.1em;
+        top: -80px;
+    }
+    .bounty-poster {
+        right: 2%;
+        width: 180px;
+    }
+    .bounty-poster img {
+        width: 120px;
+    }
+    .crew-selection-section {
+        max-width: 700px;
+        padding: 30px;
+        margin-top: 60px;
+    }
+    .crew-selection-section h2 {
+        font-size: 2.5em;
+    }
+    .selected-pirate-item {
+        font-size: 1.3em;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 40px 15px 30px;
+    }
+    .main-header h1 {
+        font-size: 3em;
+        letter-spacing: 3px;
+    }
+    .main-header p {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+    }
+    .bounty-poster {
+        position: static;
+        margin: 20px auto;
+        transform: none;
+    }
+    .imagenes-container {
+        padding: 30px;
+        margin-top: 30px;
+        gap: 25px;
+    }
+    .imagenes-container .imagen img {
+        width: 100px;
+        height: 100px;
+        border-width: 4px;
+    }
+    .imagenes-container .imagen .nombre {
+        min-width: 140px;
+        font-size: 1em;
+        top: -70px;
+        padding: 12px 15px;
+    }
+    .crew-selection-section {
+        max-width: 90%;
+        padding: 25px;
+        margin-top: 40px;
+    }
+    .crew-selection-section h2 {
+        font-size: 2em;
+    }
+    .empty-list-message {
+        font-size: 1em;
+    }
+    .selected-pirate-item {
+        font-size: 1.1em;
+        padding: 8px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header h1 {
+        font-size: 2.2em;
+        text-shadow: 3px 3px 0px var(--onepiece-red), 5px 5px 0px var(--onepiece-blue-dark);
+    }
+    .main-header p {
+        font-size: 1em;
+    }
+    .bounty-poster {
+        width: 150px;
+        padding: 10px;
+    }
+    .bounty-poster p {
+        font-size: 1.5em;
+    }
+    .bounty-poster img {
+        width: 100px;
+    }
+    .imagenes-container {
+        gap: 15px;
+        padding: 20px;
+        border-width: 3px;
+    }
+    .imagenes-container .imagen img {
+        width: 80px;
+        height: 80px;
+        border-width: 3px;
+    }
+    .imagenes-container .imagen .nombre {
+        min-width: 110px;
+        font-size: 0.9em;
+        top: -60px;
+        padding: 10px 12px;
+    }
+    .imagenes-container .imagen .nombre::before {
+        border-top: 7px solid var(--onepiece-red);
+        border-left: 7px solid transparent;
+        border-right: 7px solid transparent;
+        bottom: -7px;
+    }
+    .main-footer p {
+        font-size: 0.85em;
+    }
+    .crew-selection-section {
+        padding: 20px;
+        margin-top: 30px;
+    }
+    .crew-selection-section h2 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+    .empty-list-message {
+        font-size: 0.9em;
+    }
+    #selected-pirates-list {
+        margin-top: 20px;
+        gap: 10px;
+    }
+    .selected-pirate-item {
+        font-size: 0.9em;
+        padding: 6px 15px;
+    }
+}
